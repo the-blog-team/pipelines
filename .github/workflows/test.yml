@@ -1,0 +1,16 @@
+name: Try the shared pipeline
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # A small project that lives here, built by the workflow as it is in this commit
+  example:
+    uses: ./.github/workflows/node-build.yml
+    with:
+      directory: example
+      artifact: example

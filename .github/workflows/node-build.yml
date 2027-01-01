@@ -1,0 +1,43 @@
+name: Build a Node project
+on:
+  workflow_call:
+    inputs:
+      directory:
+        description: The folder that holds package.json
+        type: string
+        required: true
+      artifact:
+        description: The name the built files are kept under
+        type: string
+        required: true
+    outputs:
+      kilobytes:
+        description: What the built files weigh
+        value: ${{ jobs.build.outputs.kilobytes }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      kilobytes: ${{ steps.weigh.outputs.kilobytes }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.directory }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: the-blog-team/pipelines/setup-node-project@v1
+        with:
+          directory: ${{ inputs.directory }}
+      - run: npm run build
+      - name: Weigh what was built
+        id: weigh
+        run: echo "kilobytes=$(du -sk dist | cut -f1)" | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.artifact }}
+          path: ${{ inputs.directory }}/dist
+          if-no-files-found: error
