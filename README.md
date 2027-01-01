@@ -18,14 +18,12 @@ jobs:
 
 ## Versions
 
-`v1` moves forward with every change that asks nothing of the projects that use it. A change that can turn one of them red is a new number: `v2`, and a line here that says what to do first.
+A version never moves: a rule of this repository refuses it. Every change is a new number, and a line here that says what to do before taking it. Each project takes it when it wants, in a pull request of its own.
 
 | Version | What changed | Before you take it |
 | --- | --- | --- |
 | `v2` | `npm run lint` runs before the build | the project needs a `lint` script |
 | `v1` | the first one | |
-
-A tag can move. To decide for yourself when a change arrives, write the commit: `node-build.yml@<commit> # v2`.
 
 ## Who looks after this
 
