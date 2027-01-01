@@ -29,7 +29,7 @@ jobs:
         working-directory: ${{ inputs.directory }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: the-blog-team/pipelines/setup-node-project@v1
+      - uses: the-blog-team/pipelines/setup-node-project@293df8ffac10d9bc7dcca5350b5d809965be205a # v1
         with:
           directory: ${{ inputs.directory }}
       - run: npm run lint
